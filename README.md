@@ -179,14 +179,23 @@ Jamming-module button definitions retained from source:
 
 ## 7. Software Requirements and Dependencies
 
-| Dependency | Version / Source | Header(s) Used |
+### Platform & Toolchain
+
+| Requirement | Version / Source | Notes |
 | --- | --- | --- |
 | **Arduino IDE** | 1.8.x or 2.x | IDE / compiler toolchain |
 | **ESP32 Board Package** | `esp32` by Espressif Systems — **`2.0.11`** | Required target core |
-| **U8g2** | Library Manager (`olikraus`) | `<U8g2lib.h>` |
-| **RF24** | Library Manager (`TMRh20`) | `<RF24.h>`, `<nRF24L01.h>` |
-| **ESP32 Core Built-ins** | Bundled with Core `2.0.11` | `Arduino.h`, `SPI.h`, `Wire.h`, `EEPROM.h`, `Preferences.h`, `WiFi.h`, `BLEDevice.h`, `esp_bt.h`, `esp_bt_device.h`, `esp_bt_main.h`, `esp_gap_bt_api.h`, `esp_wifi.h` |
-| **Standard C/C++ Headers** | Bundled with toolchain | `stdint.h`, `stdio.h`, `string`, `string.h`, `time.h` |
+
+### Required External Arduino Libraries
+
+Install **only** these two external libraries via the Arduino Library Manager:
+
+| Library | Author | Header |
+| --- | --- | --- |
+| RF24 | TMRh20 | `RF24.h` |
+| U8g2 | olikraus | `U8g2lib.h` |
+
+> **Framework-Provided Headers:** ESP32 headers such as `WiFi.h`, `BLEDevice.h`, `EEPROM.h`, and `Preferences.h` (as well as `SPI.h`, `Wire.h`, and the ESP-IDF Bluetooth/Wi-Fi APIs) are included with the **ESP32 Arduino Core (`2.0.11`)** framework and do **not** require separate library installation.
 
 ---
 
@@ -197,12 +206,13 @@ WAVECORE-X/
 ├── .gitignore
 ├── README.md
 ├── docs/
+│   ├── WAVECORE_X_demo_muted_compressed.mp4 # Demonstration video
 │   └── images/
 │       ├── architecture-block-diagram.png   # High-level conceptual block diagram
 │       ├── board-illustration.webp          # Stylized perfboard layout illustration
 │       ├── circuit-diagram-dual-nrf.png     # 38-pin ESP-32S wiring diagram (dual-radio revision)
-│       ├── hardware-prototype-boot.jpg      # Assembled prototype (OLED icon screen)
-│       └── hardware-prototype-top.jpg       # Assembled prototype (OLED Wi-Fi screen)
+│       ├── hardware-prototype-boot.jpg      # Assembled prototype (OLED Wi-Fi icon screen)
+│       └── hardware-prototype-top.jpg       # Assembled prototype (OLED Proto Kill icon screen)
 └── WAVECORE_X/                              # Main Arduino sketch directory
     ├── WAVECORE_X.ino                       # Entry point, splash screen, menu & module router
     ├── blackout.cpp / blackout.h            # Proto Kill multi-protocol RF jamming module
@@ -222,9 +232,9 @@ WAVECORE-X/
 
 ### Assembled Hardware Prototype
 
-| Boot / Mode Icon View | Wi-Fi Mode Icon View |
+| Wi-Fi Mode Icon View | Proto Kill Mode Icon View |
 | :---: | :---: |
-| ![WAVECORE X prototype showing icon on OLED](docs/images/hardware-prototype-boot.jpg) | ![WAVECORE X prototype showing Wi-Fi icon on OLED](docs/images/hardware-prototype-top.jpg) |
+| ![WAVECORE X prototype showing Wi-Fi icon on OLED](docs/images/hardware-prototype-boot.jpg) | ![WAVECORE X prototype showing Proto Kill skull icon on OLED](docs/images/hardware-prototype-top.jpg) |
 
 *Assembled perfboard prototype showing the 38-pin ESP32 module, SSD1306 128×64 OLED display, five-button cross layout, and external nRF24L01+PA+LNA modules with SMA antennas.*
 
@@ -246,12 +256,7 @@ WAVECORE-X/
 
 ## 10. Demonstration Video
 
-> **Media Placeholder:** Add the edited, muted, and compressed demonstration video file (for example, `docs/media/wavecore-x-demo.mp4` or an uploaded GitHub media link) here once ready.
-
-```markdown
-<!-- Replace with the uploaded GitHub video asset URL or relative path once added -->
-<!-- Example: [Watch the WAVECORE X Demonstration](docs/media/wavecore-x-demo.mp4) -->
-```
+[Watch the WAVECORE X Demonstration](docs/WAVECORE_X_demo_muted_compressed.mp4)
 
 ---
 
@@ -308,6 +313,7 @@ WAVECORE X is documented and published strictly for **educational, academic, and
 
 ## 15. Acknowledgements
 
+- **Yellow Purple (YouTube)** — Initial project reference; the hardware and firmware implementation presented here were subsequently reworked and expanded for WAVECORE X.
 - **Espressif Systems** — `arduino-esp32` Core (`2.0.11`), ESP-IDF Wi-Fi, BLE, and Bluetooth Classic APIs.
 - **olikraus** — [U8g2](https://github.com/olikraus/u8g2) monochrome graphics library for SSD1306 OLED displays.
 - **TMRh20** — [RF24](https://github.com/nRF24/RF24) driver library for nRF24L01(+) 2.4 GHz transceivers.
